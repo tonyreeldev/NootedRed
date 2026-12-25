@@ -58,6 +58,17 @@ Para revertirlo, ejecuta esto y reinicia:
 sudo defaults delete /Library/Preferences/com.apple.coremedia allowMetalTransferSession
 ```
 
+### Si el asistente de macOS se congela antes de llegar al escritorio
+
+Arranca en Recuperación, abre **Utilidades → Terminal**, ejecuta esto y reinicia. Cambia `Macintosh HD` por el nombre de tu volumen de macOS:
+
+```sh
+defaults write "/Volumes/Macintosh HD/Library/Preferences/com.apple.coremedia" allowMetalTransferSession -bool NO
+chmod 644 "/Volumes/Macintosh HD/Library/Preferences/com.apple.coremedia.plist"
+```
+
+Esta variante viene del [mismo comentario del autor](https://github.com/ChefKissInc/NootedRed/issues/235#issuecomment-4567109847). No se probó en este equipo.
+
 ## Ajuste 2: Chrome (#158)
 
 En Chrome, entra a **Configuración → Sistema**, desactiva la aceleración gráfica (por hardware) y reinicia el navegador. Otras apps basadas en Chromium o Electron podrían necesitar lo mismo.

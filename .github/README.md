@@ -58,6 +58,17 @@ To undo it, run this and reboot:
 sudo defaults delete /Library/Preferences/com.apple.coremedia allowMetalTransferSession
 ```
 
+### If macOS setup freezes before you reach the desktop
+
+Boot into Recovery, open **Utilities → Terminal**, run this, and reboot. Replace `Macintosh HD` with the name of your macOS volume:
+
+```sh
+defaults write "/Volumes/Macintosh HD/Library/Preferences/com.apple.coremedia" allowMetalTransferSession -bool NO
+chmod 644 "/Volumes/Macintosh HD/Library/Preferences/com.apple.coremedia.plist"
+```
+
+This variant comes from the [same comment by the author](https://github.com/ChefKissInc/NootedRed/issues/235#issuecomment-4567109847). It was not tested on this machine.
+
 ## Setting 2: Chrome (#158)
 
 In Chrome, go to **Settings → System**, turn off **Use graphics acceleration when available**, and relaunch. Other Chromium or Electron apps may need the same.
